@@ -24,7 +24,7 @@ The integration reads Budget Thuis's public [tariff page](https://www.budgetthui
 <!-- ha-marketplace:exclude-start -->
 **Via the Marketplace (Home Assistant 2026.11 and newer)**
 
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Sarnog&repository=budget_thuis_prijzen&category=integration)
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Sarnog&repository=budget_thuis_prijzen&category=integration)
 
 1. Click the button above, or go to **Settings → Marketplace** and add `https://github.com/Sarnog/budget_thuis_prijzen` as a repository via its link. The type is detected automatically; the first time, Home Assistant asks you to sign in to GitHub.
 2. Install **Budget Thuis Prijzen**. Restart Home Assistant if it asks you to.
@@ -147,7 +147,7 @@ De integratie leest de openbare [tarievenpagina](https://www.budgetthuis.nl/ener
 <!-- ha-marketplace:exclude-start -->
 **Via de Marketplace (Home Assistant 2026.11 en nieuwer)**
 
-[![Open je Home Assistant en open deze repository in de Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Sarnog&repository=budget_thuis_prijzen&category=integration)
+[![Open je Home Assistant en open deze repository in de Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Sarnog&repository=budget_thuis_prijzen&category=integration)
 
 1. Klik op de knop hierboven, of ga naar **Instellingen → Marketplace** en voeg `https://github.com/Sarnog/budget_thuis_prijzen` via de link als repository toe. Het type wordt vanzelf herkend; de eerste keer vraagt Home Assistant je in te loggen bij GitHub.
 2. Installeer **Budget Thuis Prijzen**. Herstart Home Assistant als daarom gevraagd wordt.
