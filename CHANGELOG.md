@@ -1,5 +1,12 @@
 # Wijzigingen
 
+## 0.6.2
+
+### Documentatie
+- HACS is sinds Home Assistant 2026.11 ingebouwd als de **Marketplace**. De README beschrijft nu installeren via de Marketplace, met een My-knop die de repository direct opent. De oude HACS-stappen blijven staan voor Home Assistant vóór 2026.11.
+- De installatiestappen staan tussen `ha-marketplace:exclude`-markeringen, zodat de Marketplace ze niet dubbel toont (vanaf Home Assistant 2026.12).
+- De HACS-badge bovenaan is weg; de My-knop bij de installatie vervangt hem.
+
 ## 0.6.1
 
 ### Verbeterd

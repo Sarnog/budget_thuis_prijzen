@@ -29,10 +29,10 @@ from .stats import (
 def _serialize(hours: list[PricedHour]) -> list[dict[str, Any]]:
     """Maak de uurregels voor de attributen raw_today en raw_tomorrow.
 
-    "value" herhaalt "price", zodat de attributen de indeling van Nord Pool
-    (HACS) volgen ({start, end, value}), die prijsgestuurde integraties zoals
-    Omnibattery direct lezen. "price" en "site_price" blijven bestaan voor
-    bestaande templates en grafieken.
+    "value" herhaalt "price", zodat de attributen de indeling van de
+    Nord Pool-integratie volgen ({start, end, value}), die prijsgestuurde
+    integraties zoals Omnibattery direct lezen. "price" en "site_price"
+    blijven bestaan voor bestaande templates en grafieken.
     """
     return [
         {
