@@ -1,6 +1,5 @@
 # Budget Thuis Prijzen
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
 [![Release](https://img.shields.io/github/v/release/Sarnog/budget_thuis_prijzen)](https://github.com/Sarnog/budget_thuis_prijzen/releases)
 [![Tests](https://github.com/Sarnog/budget_thuis_prijzen/actions/workflows/tests.yml/badge.svg)](https://github.com/Sarnog/budget_thuis_prijzen/actions/workflows/tests.yml)
 
@@ -22,14 +21,22 @@ The integration reads Budget Thuis's public [tariff page](https://www.budgetthui
 
 ### Installation
 
-**Via HACS**
+<!-- ha-marketplace:exclude-start -->
+**Via the Marketplace (Home Assistant 2026.11 and newer)**
 
-1. Open HACS, go to the menu (⋮) → **Custom repositories**, and add `https://github.com/Sarnog/budget_thuis_prijzen` with the type **Integration**.
-2. Search for **Budget Thuis Prijzen**, download it and restart Home Assistant.
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Sarnog&repository=budget_thuis_prijzen&category=integration)
+
+1. Click the button above, or go to **Settings → Marketplace** and add `https://github.com/Sarnog/budget_thuis_prijzen` as a repository via its link. The type is detected automatically; the first time, Home Assistant asks you to sign in to GitHub.
+2. Install **Budget Thuis Prijzen**. Restart Home Assistant if it asks you to.
+
+**Via HACS (Home Assistant before 2026.11)**
+
+Open HACS, go to the menu (⋮) → **Custom repositories**, add `https://github.com/Sarnog/budget_thuis_prijzen` with the type **Integration**, download **Budget Thuis Prijzen** and restart Home Assistant.
 
 **Manually**
 
 Copy the `custom_components/budget_thuis_prijzen` folder into the `custom_components` folder of your Home Assistant configuration and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 **Add the integration**
 
@@ -137,14 +144,22 @@ De integratie leest de openbare [tarievenpagina](https://www.budgetthuis.nl/ener
 
 ### Installatie
 
-**Via HACS**
+<!-- ha-marketplace:exclude-start -->
+**Via de Marketplace (Home Assistant 2026.11 en nieuwer)**
 
-1. Open HACS, ga naar het menu (⋮) → **Aangepaste repositories** en voeg `https://github.com/Sarnog/budget_thuis_prijzen` toe met het type **Integratie**.
-2. Zoek **Budget Thuis Prijzen**, download hem en herstart Home Assistant.
+[![Open je Home Assistant en open deze repository in de Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Sarnog&repository=budget_thuis_prijzen&category=integration)
+
+1. Klik op de knop hierboven, of ga naar **Instellingen → Marketplace** en voeg `https://github.com/Sarnog/budget_thuis_prijzen` via de link als repository toe. Het type wordt vanzelf herkend; de eerste keer vraagt Home Assistant je in te loggen bij GitHub.
+2. Installeer **Budget Thuis Prijzen**. Herstart Home Assistant als daarom gevraagd wordt.
+
+**Via HACS (Home Assistant vóór 2026.11)**
+
+Open HACS, ga naar het menu (⋮) → **Aangepaste repositories**, voeg `https://github.com/Sarnog/budget_thuis_prijzen` toe met het type **Integratie**, download **Budget Thuis Prijzen** en herstart Home Assistant.
 
 **Handmatig**
 
 Kopieer de map `custom_components/budget_thuis_prijzen` naar de map `custom_components` van je Home Assistant-configuratie en herstart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 **Integratie toevoegen**
 
