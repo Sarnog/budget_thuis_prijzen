@@ -67,8 +67,8 @@ DEFAULT_GAS_INKOOPVERGOEDING = 0.06413
 # evenveel waard als de contractprijs van dat uur. Vanaf 1 januari 2027 vervalt
 # saldering en betaalt Budget Thuis bij een dynamisch contract de beursprijs
 # (zonder BTW en zonder terugleverkosten), plus de ZonneBonus: 30% extra over een
-# beursprijs tot EUR 0,20, alleen tussen zonsopkomst en zonsondergang en niet bij
-# een beursprijs van nul of lager. Zie https://www.budgetthuis.nl/pers/zonnebonus.
+# beursprijs tot EUR 0,20, alleen binnen een vast tijdvak per maand en niet bij
+# een beursprijs van nul of lager. Zie https://www.budgetthuis.nl/energie/ZonneBonus.
 # De ZonneBonus is een actie die Budget Thuis kan aanpassen of stoppen, dus het
 # percentage, de maximale beursprijs en de periode zijn opties (0% zet de bonus
 # uit, een lege einddatum betekent geen einde). Het einde van de saldering is

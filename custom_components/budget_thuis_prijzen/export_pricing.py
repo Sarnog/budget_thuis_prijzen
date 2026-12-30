@@ -1,11 +1,7 @@
 """Terugleverprijs per uur: saldering tot 2027, daarna beursprijs plus ZonneBonus.
 
-Budget Thuis geeft de ZonneBonus in vaste maandelijkse tijdvakken "tussen
-zonsopkomst en zonsondergang" (bijvoorbeeld juni 05:00-22:00 en september
-07:00-20:00), maar publiceert de volledige tabel niet. Het tijdvak wordt daarom
-benaderd: de vroegste zonsopkomst en de laatste zonsondergang van die maand op
-de locatie van Home Assistant, elk afgerond op het dichtstbijzijnde hele uur.
-Voor De Bilt geeft dat precies de twee voorbeelden van Budget Thuis.
+Budget Thuis geeft de ZonneBonus in vaste tijdvakken per maand
+(https://www.budgetthuis.nl/energie/ZonneBonus). Die tabel staat hieronder.
 
 Bevat geen Home Assistant-imports, zodat het met gewone pytest te testen is,
 net als pricing.py.
@@ -13,35 +9,37 @@ net als pricing.py.
 
 from __future__ import annotations
 
-import calendar
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta
-from functools import lru_cache
-
-from astral import Observer
-from astral.sun import sun
+from datetime import date, time
 
 from .const import PRICE_DECIMALS, SALDERING_END_YEAR
 from .parser import AMSTERDAM, HourPrice
 
-
-@dataclass(frozen=True)
-class Location:
-    """De plek waarvoor zonsopkomst en zonsondergang bepaald worden."""
-
-    latitude: float
-    longitude: float
+# Tijdvak van de ZonneBonus per maand (begin, einde), in Nederlandse kloktijd.
+BONUS_WINDOWS: dict[int, tuple[time, time]] = {
+    1: (time(9), time(17)),
+    2: (time(8), time(18)),
+    3: (time(7), time(19)),
+    4: (time(7), time(21)),
+    5: (time(6), time(21)),
+    6: (time(5), time(22)),
+    7: (time(6), time(22)),
+    8: (time(6), time(21)),
+    9: (time(7), time(20)),
+    10: (time(8), time(19)),
+    11: (time(8), time(17)),
+    12: (time(9), time(17)),
+}
 
 
 @dataclass(frozen=True)
 class ExportConfig:
-    """De instellingen van de ZonneBonus, voor de locatie van Home Assistant.
+    """De instellingen van de ZonneBonus.
 
     bonus_percent 0 zet de bonus uit; de terugleverprijs is dan de beursprijs.
     De bonus geldt van bonus_from tot en met bonus_until (None = geen einde).
     """
 
-    location: Location
     bonus_percent: float
     bonus_max_beursprijs: float
     bonus_from: date
@@ -54,33 +52,11 @@ class ExportConfig:
         )
 
 
-def _round_to_hour(moment: datetime) -> time:
-    """Rond een klokkijd af op het dichtstbijzijnde hele uur."""
-    rounded = (moment + timedelta(minutes=30)).replace(
-        minute=0, second=0, microsecond=0
-    )
-    return rounded.time()
-
-
-@lru_cache(maxsize=24)
-def bonus_window(location: Location, year: int, month: int) -> tuple[time, time]:
-    """Het tijdvak van de ZonneBonus in een maand, in Amsterdamse kloktijd."""
-    observer = Observer(latitude=location.latitude, longitude=location.longitude)
-    days = [
-        date(year, month, day)
-        for day in range(1, calendar.monthrange(year, month)[1] + 1)
-    ]
-    events = [sun(observer, date=day, tzinfo=AMSTERDAM) for day in days]
-    sunrise = min(events, key=lambda e: e["sunrise"].time())["sunrise"]
-    sunset = max(events, key=lambda e: e["sunset"].time())["sunset"]
-    return _round_to_hour(sunrise), _round_to_hour(sunset)
-
-
-def _in_bonus_window(hour: HourPrice, location: Location) -> bool:
+def _in_bonus_window(hour: HourPrice) -> bool:
     """Valt het hele uur binnen het tijdvak van de ZonneBonus?"""
     start = hour.start.astimezone(AMSTERDAM)
     end = hour.end.astimezone(AMSTERDAM)
-    window_start, window_end = bonus_window(location, start.year, start.month)
+    window_start, window_end = BONUS_WINDOWS[start.month]
     # Een uur dat om middernacht eindigt, telt als einde 24:00 van die dag.
     end_time = time.max if end.date() > start.date() else end.time()
     return window_start <= start.time() and end_time <= window_end
@@ -108,7 +84,7 @@ def calculate_export_price(
     if (
         beursprijs > 0
         and config.in_bonus_period(start.date())
-        and _in_bonus_window(hour, config.location)
+        and _in_bonus_window(hour)
     ):
         bonus = (
             config.bonus_percent / 100 * min(beursprijs, config.bonus_max_beursprijs)

@@ -76,7 +76,7 @@ price = (market price + correction + energy tax) × (1 + VAT / 100) + purchasing
 | Current gas price | EUR/m³; changes once per gas day at 06:00 |
 | Current export price | What one exported kWh earns you, with today's and tomorrow's hourly values as attributes |
 
-**Export price.** Until the end of 2026, the export price equals your contract price, because of net metering (*salderingsregeling*). From 2027 onwards it is the market price plus Budget Thuis's [ZonneBonus](https://www.budgetthuis.nl/pers/zonnebonus): by default 30% extra on a market price of up to EUR 0.20 (both adjustable, as is the period), only between sunrise and sunset, and never when the market price is zero or negative. Sunrise and sunset are approximated per month from the location of your Home Assistant. The annual cap of 5,000 kWh is not tracked.
+**Export price.** Until the end of 2026, the export price equals your contract price, because of net metering (*salderingsregeling*). From 2027 onwards it is the market price plus Budget Thuis's [ZonneBonus](https://www.budgetthuis.nl/energie/ZonneBonus): by default 30% extra on a market price of up to EUR 0.20 (both adjustable, as is the period), only within Budget Thuis's fixed time window for each month, and never when the market price is zero or negative. The annual cap of 5,000 kWh is not tracked.
 
 **History.** The hourly lists (`raw_today` and `raw_tomorrow`) are left out of the recorder, because storing them on every state change bloats the database. They are always available on the live sensor; the sensor values themselves are recorded as usual.
 
@@ -199,7 +199,7 @@ prijs = (beursprijs + correctie + energiebelasting) × (1 + BTW / 100) + inkoopv
 | Huidige gasprijs | EUR/m³; verandert eens per gasdag, om 06:00 |
 | Huidige terugleverprijs | Wat een teruggeleverde kWh je oplevert, met de uurwaarden van vandaag en morgen als attributen |
 
-**Terugleverprijs.** Tot en met 2026 is de terugleverprijs gelijk aan je contractprijs, vanwege de salderingsregeling. Vanaf 2027 is het de beursprijs plus de [ZonneBonus](https://www.budgetthuis.nl/pers/zonnebonus) van Budget Thuis: standaard 30% extra over een beursprijs tot EUR 0,20 (allebei instelbaar, net als de periode), alleen tussen zonsopkomst en zonsondergang en nooit bij een beursprijs van nul of lager. Zonsopkomst en -ondergang worden per maand benaderd vanaf de locatie van je Home Assistant. De jaargrens van 5.000 kWh wordt niet bijgehouden.
+**Terugleverprijs.** Tot en met 2026 is de terugleverprijs gelijk aan je contractprijs, vanwege de salderingsregeling. Vanaf 2027 is het de beursprijs plus de [ZonneBonus](https://www.budgetthuis.nl/energie/ZonneBonus) van Budget Thuis: standaard 30% extra over een beursprijs tot EUR 0,20 (allebei instelbaar, net als de periode), alleen binnen het vaste tijdvak dat Budget Thuis per maand hanteert en nooit bij een beursprijs van nul of lager. De jaargrens van 5.000 kWh wordt niet bijgehouden.
 
 **Geschiedenis.** De uurlijsten (`raw_today` en `raw_tomorrow`) worden niet in de recorder opgeslagen, omdat ze de database bij elke toestandswijziging flink laten groeien. Op de sensor zelf zijn ze altijd beschikbaar; de sensorwaarden zelf worden gewoon bewaard.
 
