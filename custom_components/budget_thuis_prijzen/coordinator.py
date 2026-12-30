@@ -34,7 +34,7 @@ from .const import (
     RETRY_INTERVAL,
     UPDATE_INTERVAL,
 )
-from .export_pricing import ExportConfig, Location, calculate_export_price
+from .export_pricing import ExportConfig, calculate_export_price
 from .models import BudgetThuisData, PricedHour
 from .parser import (
     ELECTRICITY,
@@ -74,8 +74,8 @@ def _gas_contract_config(entry: ConfigEntry) -> ContractConfig:
     )
 
 
-def _export_config(hass: HomeAssistant, entry: ConfigEntry) -> ExportConfig:
-    """De ZonneBonus-opties, op de locatie van Home Assistant.
+def _export_config(entry: ConfigEntry) -> ExportConfig:
+    """De ZonneBonus-opties.
 
     De datums staan als "JJJJ-MM-DD" in de opties (datumkiezer); een lege
     einddatum betekent dat de bonus doorloopt.
@@ -83,7 +83,6 @@ def _export_config(hass: HomeAssistant, entry: ConfigEntry) -> ExportConfig:
     options = entry.options
     until = options.get(CONF_ZONNEBONUS_UNTIL)
     return ExportConfig(
-        location=Location(hass.config.latitude, hass.config.longitude),
         bonus_percent=options.get(CONF_ZONNEBONUS_PERCENT, DEFAULT_ZONNEBONUS_PERCENT),
         bonus_max_beursprijs=options.get(
             CONF_ZONNEBONUS_MAX_BEURSPRIJS, DEFAULT_ZONNEBONUS_MAX_BEURSPRIJS
@@ -199,7 +198,7 @@ class BudgetThuisCoordinator(DataUpdateCoordinator[BudgetThuisData]):
             electricity=_price_days(
                 electricity,
                 _contract_config(self.entry),
-                _export_config(self.hass, self.entry),
+                _export_config(self.entry),
             ),
             gas=_price_days(gas, _gas_contract_config(self.entry)),
         )

@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.6.3
+
+### Verbeterd
+- De ZonneBonus gebruikt nu de vaste tijdvakken per maand die Budget Thuis publiceert. De benadering via zonsopkomst en zonsondergang was in sommige maanden een uur te ruim.
+
 ## 0.6.2
 
 ### Documentatie

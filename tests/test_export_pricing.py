@@ -2,19 +2,16 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, timedelta
 
 import pytest
 
 from custom_components.budget_thuis_prijzen.export_pricing import (
     ExportConfig,
-    Location,
-    bonus_window,
     calculate_export_price,
 )
 from custom_components.budget_thuis_prijzen.parser import AMSTERDAM, HourPrice
 
-DE_BILT = Location(latitude=52.1, longitude=5.18)
 CONTRACT_PRICE = 0.42
 
 
@@ -25,7 +22,6 @@ def _config(
     bonus_until: date | None = None,
 ) -> ExportConfig:
     return ExportConfig(
-        location=DE_BILT,
         bonus_percent=percent,
         bonus_max_beursprijs=max_beursprijs,
         bonus_from=bonus_from,
@@ -50,13 +46,35 @@ def _local(year: int, month: int, day: int, hour: int) -> datetime:
     return datetime(year, month, day, hour, tzinfo=AMSTERDAM)
 
 
-@pytest.mark.parametrize(
-    ("month", "expected"),
-    [(6, (time(5), time(22))), (9, (time(7), time(20)))],
-)
-def test_bonus_window_matches_the_examples_of_budget_thuis(month, expected) -> None:
-    """Budget Thuis noemt juni 05:00-22:00 en september 07:00-20:00."""
-    assert bonus_window(DE_BILT, 2027, month) == expected
+# De tabel van budgetthuis.nl/energie/ZonneBonus: maand, begin- en einduur.
+OFFICIAL_WINDOWS = [
+    (1, 9, 17),
+    (2, 8, 18),
+    (3, 7, 19),
+    (4, 7, 21),
+    (5, 6, 21),
+    (6, 5, 22),
+    (7, 6, 22),
+    (8, 6, 21),
+    (9, 7, 20),
+    (10, 8, 19),
+    (11, 8, 17),
+    (12, 9, 17),
+]
+
+
+@pytest.mark.parametrize(("month", "first", "end"), OFFICIAL_WINDOWS)
+def test_bonus_window_follows_the_table_of_budget_thuis(month, first, end) -> None:
+    """De bonus telt van het eerste tot en met het laatste uur van het tijdvak."""
+    for start_hour, expected in [
+        (first - 1, 0.10),
+        (first, 0.13),
+        (end - 1, 0.13),
+        (end, 0.10),
+    ]:
+        hour = _hour(_local(2027, month, 10, start_hour), commodity_net=0.10)
+
+        assert calculate_export_price(hour, CONTRACT_PRICE, ZONNEBONUS) == expected
 
 
 @pytest.mark.parametrize("contract_price", [CONTRACT_PRICE, None])
